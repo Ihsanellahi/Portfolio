@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function LeadCaseStudy() {
   return (
@@ -122,6 +123,15 @@ export default function LeadCaseStudy() {
           to potential customers, increasing revenue opportunities by 60%.
         </p>
       </motion.div>
+
+      <div className="mt-16 flex gap-4">
+        <Link href="/#projects" className="px-6 py-2 rounded-xl border border-white/20 hover:bg-white hover:text-black transition">
+          ← All projects
+        </Link>
+        <Link href="/#contact" className="px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 transition">
+          Work with me
+        </Link>
+      </div>
 
     </div>
   );

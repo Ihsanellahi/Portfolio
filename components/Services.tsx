@@ -7,23 +7,23 @@ const services = [
   
   {
     icon: <FaRobot />,
-    title: "AI Business Automation",
-    desc: "Automate workflows and reduce manual effort with AI systems.",
+    title: "CRM Automation",
+    desc: "HubSpot pipelines, workflows, email templates and deal automation.",
   },
   {
     icon: <FaChartLine />,
-    title: "CRM & Lead Automation",
-    desc: "Capture and convert leads with automated CRM pipelines.",
+    title: "Workflow Integration",
+    desc: "Connect CRMs, field service, finance and warehouse systems with Zapier, n8n and APIs.",
   },
   {
     icon: <FaCogs />,
-    title: "Workflow Optimization",
-    desc: "Improve efficiency with optimized business processes.",
+    title: "AI Automation",
+    desc: "AI-assisted intake, content and support workflows that cut manual work.",
   },
   {
     icon: <FaDatabase />,
-    title: "Data Analytics",
-    desc: "Turn data into insights with dashboards and tracking.",
+    title: "Operations Reporting",
+    desc: "Ticket ageing reports, process maps and documentation teams can rely on.",
   },
 ];
 

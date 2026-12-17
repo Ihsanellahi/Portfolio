@@ -6,6 +6,8 @@ import Services from "../components/Services";
 import CaseStudies from "./case-studies/page";
 import Contact from "./contact/page";
 import Footer from "../components/Footer";
+import Experience from "../components/Experience";
+import Skills from "../components/Skills";
 
 export default function Home() {
   return (
@@ -15,6 +17,14 @@ export default function Home() {
 
       <section id="home">
         <Hero />
+      </section>
+
+      <section id="experience">
+        <Experience />
+      </section>
+
+      <section id="skills">
+        <Skills />
       </section>
 
       <section id="projects">

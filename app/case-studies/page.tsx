@@ -1,221 +1,287 @@
 "use client";
 
 import { motion } from "framer-motion";
-import WorkflowDiagram from "../../components/WorkflowDiagram";
-import { FaUserMd, FaChartLine, FaRobot } from "react-icons/fa";
+import Link from "next/link";
+import {
+  FaStore,
+  FaBolt,
+  FaCarBattery,
+  FaHandshake,
+  FaBatteryFull,
+  FaClipboardList,
+  FaBrain,
+  FaRocket,
+  FaPlane,
+  FaUserMd,
+  FaChartLine,
+  FaHeadset,
+  FaSearchDollar,
+  FaHotel,
+} from "react-icons/fa";
 import React from "react";
 
-/* ================= TYPES ================= */
+/* ================= DATA ================= */
 
-type Step = {
-  title: string;
-  desc: string;
-};
-
-type Result = {
-  value: string;
-  label: string;
-};
-
-type CaseStudyProps = {
+type CaseStudyEntry = {
+  id: string;
   icon: React.ReactNode;
   title: string;
+  category: "Electric Future" | "AI & Business Automation" | "Final Year Project";
   problem: string;
-  solution: string;
-  steps: Step[];
-  diagram: string[];
-  results: Result[];
+  result: string;
+  tools: string[];
 };
 
-/* ================= COMPONENT ================= */
+const caseStudies: CaseStudyEntry[] = [
+  // Final Year Project
+  {
+    id: "fyp-hotel-management",
+    icon: <FaHotel />,
+    title: "AI-Powered Hotel Management System (FYP)",
+    category: "Final Year Project",
+    problem: "Hotels juggle bookings, complaints and emergencies across disconnected tools, with no self-service channel for guests.",
+    result: "A complete guest booking + AI chat experience and a staff/admin dashboard with live analytics, deployed on Vercel.",
+    tools: ["React", "TypeScript", "Tailwind CSS"],
+  },
 
-function CaseStudy({
-  icon,
-  title,
-  problem,
-  solution,
-  steps,
-  diagram,
-  results,
-}: CaseStudyProps) {
+  // Electric Future automations
+  {
+    id: "evse-automation",
+    icon: <FaBolt />,
+    title: "EV Charger Automation: Survey to Installer Paid",
+    category: "Electric Future",
+    problem: "Quotes, payments, stock, installers and payouts spread across six disconnected tools.",
+    result: "One source of truth across 19 tracked stages — chargers ship as soon as payment lands.",
+    tools: ["HubSpot", "Zapier", "JumpTech"],
+  },
+  {
+    id: "tesla-warranty",
+    icon: <FaCarBattery />,
+    title: "Tesla Warranty Replacement Program",
+    category: "Electric Future",
+    problem: "Each Tesla job needed manual checking, replies, ticketing and dispatch inside a tight service window.",
+    result: "Every job tracked in one HubSpot pipeline, tested end to end against the service deadline.",
+    tools: ["HubSpot", "Zapier", "JumpTech"],
+  },
+  {
+    id: "partner-approval",
+    icon: <FaHandshake />,
+    title: "Partner Approval Automation",
+    category: "Electric Future",
+    problem: "Partner-channel orders sat in a manual review queue, with duplicate customers slipping through.",
+    result: "Manual review queue removed and duplicate submissions stopped automatically.",
+    tools: ["Monday.com", "Zapier", "HubSpot"],
+  },
+  {
+    id: "bess-workflows",
+    icon: <FaBatteryFull />,
+    title: "BESS Workflow Mapping & Documentation",
+    category: "Electric Future",
+    problem: "14 production Zaps ran the battery sales journey with no single view of what each one did.",
+    result: "First end-to-end map of the journey, built for faster troubleshooting and change planning.",
+    tools: ["Zapier", "Pylon", "Miro"],
+  },
+  {
+    id: "ops-reporting",
+    icon: <FaClipboardList />,
+    title: "Tech Support Ticket Reporting",
+    category: "Electric Future",
+    problem: "Open Jira tickets were easy to lose track of, with no regular ageing view for owners.",
+    result: "Ageing reports three times a day — overdue work gets spotted early.",
+    tools: ["Jira", "Confluence"],
+  },
+
+  // AI & business automation systems
+  {
+    id: "mr-electronics-automation",
+    icon: <FaStore />,
+    title: "MR Electronics — Shopify Store Automation & AI Support Agent",
+    category: "AI & Business Automation",
+    problem: "Manual order entry, lost abandoned-cart revenue, and no retention or support automation.",
+    result: "An estimated 4-6 hours saved daily, 24/7 AI WhatsApp support, one real-time dashboard.",
+    tools: ["Shopify", "n8n", "WhatsApp API"],
+  },
+  {
+    id: "rag-chatbot",
+    icon: <FaBrain />,
+    title: "RAG Based ChatBot System",
+    category: "AI & Business Automation",
+    problem: "Repetitive policy, pricing and product questions consumed hours of support time.",
+    result: "Up to 95% fewer repetitive queries, with every answer grounded in company data.",
+    tools: ["n8n", "OpenAI", "Pinecone"],
+  },
+  {
+    id: "bizpilot",
+    icon: <FaRocket />,
+    title: "BizPilot AI — Business Operating System",
+    category: "AI & Business Automation",
+    problem: "Small businesses can't afford enterprise-grade automation software.",
+    result: "Four automation modules running live on one platform, built at zero licensing cost.",
+    tools: ["n8n", "Gemini AI", "Vercel"],
+  },
+  {
+    id: "travel-ai",
+    icon: <FaPlane />,
+    title: "AI Travel Package Automation System",
+    category: "AI & Business Automation",
+    problem: "Manual itinerary building and pricing slowed down travel agents handling multiple clients.",
+    result: "Planning time cut by over 95%, with instant delivery via Email and WhatsApp.",
+    tools: ["n8n", "Gemini AI", "Twilio"],
+  },
+  {
+    id: "medical",
+    icon: <FaUserMd />,
+    title: "AI Medical Intake System",
+    category: "AI & Business Automation",
+    problem: "Manual patient intake delayed triage and overloaded clinic staff.",
+    result: "Faster, AI-prioritized intake with instant doctor notifications.",
+    tools: ["n8n", "OpenAI"],
+  },
+  {
+    id: "lead",
+    icon: <FaChartLine />,
+    title: "Smart Lead Capture System",
+    category: "AI & Business Automation",
+    problem: "Leads tracked in spreadsheets led to missed and delayed follow-ups.",
+    result: "Manual workload cut by up to 75%, with 60% more response opportunities captured.",
+    tools: ["n8n", "CRM", "WhatsApp API"],
+  },
+  {
+    id: "support",
+    icon: <FaHeadset />,
+    title: "AI Support Ticket System",
+    category: "AI & Business Automation",
+    problem: "Support teams manually classified and replied to every incoming ticket.",
+    result: "Faster responses with 24/7 AI-classified, priority-based ticket handling.",
+    tools: ["n8n", "OpenAI"],
+  },
+  {
+    id: "business-lead",
+    icon: <FaSearchDollar />,
+    title: "Business Lead Generation & Intelligence Agent",
+    category: "AI & Business Automation",
+    problem: "Sourcing verified business leads by hand was slow and did not scale.",
+    result: "Manual research time cut by over 90%, with structured leads produced at scale.",
+    tools: ["n8n", "OpenAI", "Google Sheets"],
+  },
+];
+
+/* ================= CARD ================= */
+
+function CaseStudyCard({ entry, index }: { entry: CaseStudyEntry; index: number }) {
   return (
-    <div className="py-20 border-b border-zinc-800 relative z-10">
-      <div className="max-w-6xl mx-auto px-6">
-
-        {/* HEADER */}
-        <div className="flex items-center gap-4">
-          <div className="text-3xl text-blue-500">{icon}</div>
-          <h2 className="text-4xl font-bold">{title}</h2>
-        </div>
-
-        {/* PROBLEM vs SOLUTION */}
-        <div className="grid md:grid-cols-2 gap-6 mt-8">
-          <div className="p-6 rounded-2xl bg-red-500/10 border border-red-500/20">
-            <h3 className="font-semibold text-red-400">Problem</h3>
-            <p className="text-gray-400 mt-2">{problem}</p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-green-500/10 border border-green-500/20">
-            <h3 className="font-semibold text-green-400">Solution</h3>
-            <p className="text-gray-400 mt-2">{solution}</p>
-          </div>
-        </div>
-
-        {/* STEPS */}
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {steps.map((step, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="p-5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/40 transition"
-            >
-              <h4 className="font-semibold text-white">{step.title}</h4>
-              <p className="text-gray-400 text-sm mt-2">{step.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* WORKFLOW */}
-        <div className="mt-12">
-          <WorkflowDiagram steps={diagram} />
-        </div>
-
-        {/* RESULTS */}
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
-          {results.map((r, i) => (
-            <div
-              key={i}
-              className="p-6 rounded-xl bg-zinc-900 border border-zinc-800 text-center"
-            >
-              <h3 className="text-2xl font-bold text-blue-500">{r.value}</h3>
-              <p className="text-gray-400 mt-2">{r.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <div className="mt-10">
-          <a
-            href="/#contact"
-            className="inline-block bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition"
-          >
-            Get This System
-          </a>
-        </div>
-
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: (index % 3) * 0.08 }}
+      className="group p-6 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-blue-500/40 transition flex flex-col"
+    >
+      <div className="flex items-center gap-3">
+        <span className="text-xl text-blue-500">{entry.icon}</span>
+        <h3 className="text-lg font-semibold leading-snug">{entry.title}</h3>
       </div>
-    </div>
+
+      <div className="mt-4 space-y-3 flex-1">
+        <p className="text-sm text-gray-400">
+          <span className="text-red-400 font-medium">Problem — </span>
+          {entry.problem}
+        </p>
+        <p className="text-sm text-gray-400">
+          <span className="text-green-400 font-medium">Result — </span>
+          {entry.result}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2 mt-5">
+        {entry.tools.map((t) => (
+          <span
+            key={t}
+            className="px-2.5 py-1 rounded-full text-xs bg-white/5 text-gray-300 border border-white/10"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+
+      <Link
+        href={`/case-studies/${entry.id}`}
+        className="inline-flex items-center gap-1.5 mt-5 text-sm font-medium text-blue-400 group-hover:text-blue-300 transition"
+      >
+        Read case study
+        <span className="transition group-hover:translate-x-1">→</span>
+      </Link>
+    </motion.div>
   );
 }
 
 /* ================= PAGE ================= */
 
 export default function CaseStudies() {
+  const fyp = caseStudies.filter((c) => c.category === "Final Year Project");
+  const electricFuture = caseStudies.filter((c) => c.category === "Electric Future");
+  const aiAutomation = caseStudies.filter((c) => c.category === "AI & Business Automation");
+
   return (
     <section className="relative overflow-hidden bg-[var(--background)] text-[var(--foreground)] transition-all duration-700">
-
       {/* BACKGROUND */}
       <div className="absolute inset-0 -z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-transparent dark:from-blue-500/20 dark:via-purple-500/20 blur-3xl" />
       </div>
 
-      <div className="relative z-10">
-
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-20">
         {/* HEADER */}
-        <div className="text-center py-20">
+        <div className="text-center">
           <h1 className="text-5xl font-bold">Case Studies</h1>
           <p className="text-gray-400 mt-4">
             Real automation systems delivering real results
           </p>
         </div>
 
-        {/* MEDICAL */}
-        <CaseStudy
-          icon={<FaUserMd />}
-          title="AI Medical Intake System"
-          problem="Clinics were manually handling patient data, causing delays and poor prioritization."
-          solution="Built an automated system that collects patient data, analyzes symptoms, and assigns priority instantly."
-          diagram={["Form", "Webhook", "AI", "Priority", "DB", "Email"]}
-          steps={[
-            { title: "Patient Form", desc: "Patient submits details." },
-            { title: "Webhook", desc: "Automation triggered instantly." },
-            { title: "AI Analysis", desc: "Symptoms processed." },
-            { title: "Priority", desc: "Urgent cases identified." },
-            { title: "Database", desc: "Stored in Sheets." },
-            { title: "Notification", desc: "Emails sent." },
-          ]}
-          results={[
-            { value: "80%", label: "Manual Work Reduced" },
-            { value: "3x", label: "Faster Response" },
-            { value: "24/7", label: "Automation Running" },
-          ]}
-        />
+        {/* FINAL YEAR PROJECT */}
+        <div className="mt-16">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
+            <h2 className="text-sm font-semibold tracking-widest text-amber-400 uppercase">
+              Final Year Project
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {fyp.map((entry, i) => (
+              <CaseStudyCard key={entry.id} entry={entry} index={i} />
+            ))}
+          </div>
+        </div>
 
-        {/* LEAD */}
-        <CaseStudy
-          icon={<FaChartLine />}
-          title="Smart Lead Automation"
-          problem="Businesses were losing leads due to slow responses and lack of tracking."
-          solution="Created a system that captures, filters, and manages leads automatically."
-          diagram={["Form", "Webhook", "Filter", "CRM", "Email"]}
-          steps={[
-            { title: "Capture", desc: "User submits form." },
-            { title: "Processing", desc: "Data handled instantly." },
-            { title: "Filtering", desc: "Quality leads identified." },
-            { title: "CRM", desc: "Stored in pipeline." },
-            { title: "Follow-up", desc: "Auto emails sent." },
-          ]}
-          results={[
-            { value: "2x", label: "Lead Conversion" },
-            { value: "Instant", label: "Response Time" },
-            { value: "0%", label: "Missed Leads" },
-          ]}
-        />
+        {/* ELECTRIC FUTURE */}
+        <div className="mt-16">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" />
+            <h2 className="text-sm font-semibold tracking-widest text-blue-400 uppercase">
+              Electric Future
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {electricFuture.map((entry, i) => (
+              <CaseStudyCard key={entry.id} entry={entry} index={i} />
+            ))}
+          </div>
+        </div>
 
-        {/* SUPPORT */}
-        <CaseStudy
-          icon={<FaRobot />}
-          title="AI Support System"
-          problem="Support teams were overwhelmed with manual ticket handling."
-          solution="Built an AI system that responds instantly and manages tickets automatically."
-          diagram={["User", "AI", "Intent", "Ticket", "Response"]}
-          steps={[
-            { title: "Query", desc: "User sends message." },
-            { title: "AI", desc: "Intent detected." },
-            { title: "Response", desc: "Auto reply generated." },
-            { title: "Ticket", desc: "Created if needed." },
-            { title: "Resolve", desc: "Issue solved." },
-          ]}
-          results={[
-            { value: "3x", label: "Faster Replies" },
-            { value: "70%", label: "Workload Reduced" },
-            { value: "24/7", label: "Support Active" },
-          ]}
-        />
-        {/* LEAD INTELLIGENCE */}
-          <CaseStudy
-            icon={<FaChartLine />}
-            title="Business Lead Intelligence System"
-            problem="Businesses struggled to identify high-quality leads from large unfiltered datasets, wasting time on low-value prospects."
-            solution="Built an AI-powered lead intelligence system that analyzes, scores, and prioritizes leads automatically for better conversions."
-            diagram={["Data Source", "Webhook", "AI Scoring", "Filtering", "CRM", "Alerts"]}
-            steps={[
-              { title: "Data Collection", desc: "Leads gathered from multiple sources." },
-              { title: "Webhook Trigger", desc: "System activated instantly on new data." },
-              { title: "AI Scoring", desc: "Each lead is analyzed and scored." },
-              { title: "Filtering", desc: "High-quality leads separated automatically." },
-              { title: "CRM Sync", desc: "Qualified leads sent to CRM." },
-              { title: "Alerts", desc: "Instant notifications for hot leads." },
-            ]}
-            results={[
-              { value: "85%", label: "Better Lead Quality" },
-              { value: "3x", label: "Conversion Increase" },
-              { value: "Instant", label: "Lead Processing" },
-            ]}
-          />
-
+        {/* AI & BUSINESS AUTOMATION */}
+        <div className="mt-16">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-2 h-2 bg-purple-400 rounded-full animate-pulse" />
+            <h2 className="text-sm font-semibold tracking-widest text-purple-400 uppercase">
+              AI & Business Automation
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {aiAutomation.map((entry, i) => (
+              <CaseStudyCard key={entry.id} entry={entry} index={i} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

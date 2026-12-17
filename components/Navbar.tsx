@@ -12,6 +12,8 @@ export default function Navbar() {
 
   const links = [
     { name: "Home", id: "home" },
+    { name: "Experience", id: "experience" },
+    { name: "Skills", id: "skills" },
     { name: "Projects", id: "projects" },
     { name: "Services", id: "services" },
     { name: "Case Studies", id: "case-studies" },

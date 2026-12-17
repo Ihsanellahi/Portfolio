@@ -52,7 +52,7 @@ export default function Hero() {
           transition={{ delay: 0.2, duration: 0.7 }}
           className="text-5xl md:text-6xl font-bold mt-8 tracking-tight"
         >
-          AI Automation Engineer
+          Automation & CRM Specialist
         </motion.h1>
 
         {/* SUBTEXT */}
@@ -62,8 +62,8 @@ export default function Hero() {
           transition={{ delay: 0.4 }}
           className="mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-400"
         >
-          I build AI-powered automation systems that help businesses save time,
-          manage leads, and optimize workflows using n8n, APIs, and intelligent systems.
+          I build CRM and workflow automations that connect sales, operations and finance,
+          using HubSpot, Zapier, n8n, JumpTech, Xero and AI.
         </motion.p>
 
         {/* CTA BUTTONS (SCROLL NAVIGATION) */}

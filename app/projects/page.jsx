@@ -4,6 +4,60 @@ import Image from "next/image";
 import Link from "next/link";
 
 const projects = [
+  {
+    id: "fyp-hotel-management",
+    title: "AI-Powered Hotel Management System (FYP)",
+    desc: "Final Year Project: a full-stack hotel platform with a guest-facing AI chat and booking experience plus a role-based staff dashboard for bookings, complaints, emergencies and analytics. Live on Vercel.",
+    image: "/fyp-hotel-management.png",
+    badge: "Final Year Project",
+  },
+  {
+    id: "mr-electronics-automation",
+    title: "MR Electronics — Shopify Store Automation & AI Support Agent",
+    desc: "End-to-end Shopify automation on n8n: order and CRM capture, abandoned cart recovery, win-back campaigns, review requests, inventory alerts, a 24/7 AI WhatsApp agent and a real-time Next.js dashboard.",
+    image: "/mr-electronics-workflow.png",
+    badge: "Shopify Automation",
+  },
+  {
+    id: "evse-automation",
+    title: "EV Charger Automation: Survey to Installer Paid",
+    desc: "End-to-end EV charger journey across HubSpot, Zapier, JumpTech, Xero, Cypher and Mailgun: automatic quotes, two payment paths, dispatch on payment and installer payout.",
+    image: null,
+    tools: ["HubSpot", "Zapier", "JumpTech", "Xero", "Cypher"],
+    badge: "Electric Future",
+  },
+  {
+    id: "tesla-warranty",
+    title: "Tesla Warranty Replacement Program",
+    desc: "Email intake to closed ticket for Tesla Wall Connector replacements: validation, automatic replies to Tesla, ticket and project creation, charger dispatch and status sync.",
+    image: null,
+    tools: ["HubSpot", "Zapier", "JumpTech", "Cypher"],
+    badge: "Electric Future",
+  },
+  {
+    id: "partner-approval",
+    title: "Partner Approval Automation",
+    desc: "Replaced manual approval of partner-channel BiDi orders with a Google Sheets log and an automatic duplicate check between Monday.com and HubSpot.",
+    image: null,
+    tools: ["Monday.com", "Zapier", "HubSpot", "Google Sheets"],
+    badge: "Electric Future",
+  },
+  {
+    id: "bess-workflows",
+    title: "BESS Workflow Mapping & Documentation",
+    desc: "Mapped and documented all 14 production battery storage Zaps, from survey and Pylon proposal to finance, DNSP approval, fulfilment and Closed Won.",
+    image: null,
+    tools: ["Zapier", "Pylon", "Miro", "Confluence"],
+    badge: "Electric Future",
+  },
+  {
+    id: "ops-reporting",
+    title: "Tech Support Ticket Reporting",
+    desc: "Scheduled ageing reports for the Tech Support Jira board, run three times a day, so owners see every open ticket and its age at a glance.",
+    image: null,
+    tools: ["Jira", "Confluence", "Scheduling"],
+    badge: "Electric Future",
+  },
     {
     id: "rag-chatbot",
     title: "RAG Based ChatBot",
@@ -99,14 +153,27 @@ export default function Projects() {
               )}
 
               {/* IMAGE */}
-              <div className="relative h-48 w-full overflow-hidden mt-2">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
+              {project.image ? (
+                <div className="relative h-48 w-full overflow-hidden mt-2">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition duration-500"
+                  />
+                </div>
+              ) : (
+                <div className="h-48 w-full mt-2 px-6 flex flex-col justify-center gap-3 bg-gradient-to-br from-zinc-200 to-zinc-100 dark:from-zinc-800 dark:to-zinc-900">
+                  <span className="text-xs font-semibold tracking-widest text-blue-600 dark:text-blue-400">WORKFLOW</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.tools.map((t, j) => (
+                      <span key={j} className="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black border border-zinc-300 dark:border-zinc-700">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* CONTENT */}
               <div className="p-6">

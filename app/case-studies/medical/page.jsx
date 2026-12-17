@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function MedicalCaseStudy() {
   return (
     <div className="bg-black text-white min-h-screen px-6 md:px-20 py-24">
@@ -89,6 +91,15 @@ export default function MedicalCaseStudy() {
           It improves operational efficiency and enhances patient experience in clinical environments.
         </p>
 
+      </div>
+
+      <div className="mt-16 flex gap-4">
+        <Link href="/#projects" className="px-6 py-2 rounded-xl border border-white/20 hover:bg-white hover:text-black transition">
+          ← All projects
+        </Link>
+        <Link href="/#contact" className="px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 transition">
+          Work with me
+        </Link>
       </div>
 
     </div>

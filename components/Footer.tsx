@@ -18,7 +18,7 @@ export default function Footer() {
           <div>
             <h2 className="text-2xl font-bold">Ihsan Ellahi</h2>
             <p className="text-gray-400 mt-3 text-sm">
-              AI Automation Engineer + Data Analyst.
+              Automation & CRM Specialist.
             </p>
           </div>
 
@@ -28,9 +28,11 @@ export default function Footer() {
 
             <div className="flex flex-col gap-2 text-gray-400 text-sm">
               <Link href="#home" className="hover:text-white transition">Home</Link>
+              <Link href="#experience" className="hover:text-white transition">Experience</Link>
+              <Link href="#skills" className="hover:text-white transition">Skills</Link>
               <Link href="#projects" className="hover:text-white transition">Projects</Link>
               <Link href="#case-studies" className="hover:text-white transition">Case Studies</Link>
-              <Link href="#Services" className="hover:text-white transition">Services</Link>
+              <Link href="#services" className="hover:text-white transition">Services</Link>
 
               <Link href="#contact" className="hover:text-white transition">Contact</Link>
             </div>
