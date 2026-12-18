@@ -17,6 +17,7 @@ import {
   FaHeadset,
   FaSearchDollar,
   FaHotel,
+  FaNewspaper,
 } from "react-icons/fa";
 import React from "react";
 
@@ -92,6 +93,15 @@ const caseStudies: CaseStudyEntry[] = [
   },
 
   // AI & business automation systems
+  {
+    id: "triton-content-automation",
+    icon: <FaNewspaper />,
+    title: "Triton — AI Content Automation System",
+    category: "AI & Business Automation",
+    problem: "Turning a market report into an eblast, blog post and social slides meant drafting three versions by hand and hoping KPIs and style stayed consistent.",
+    result: "One upload now produces all three, auto-validated and auto-retried up to 4 times before a human ever sees it.",
+    tools: ["FastAPI", "OpenAI Vision", "Playwright"],
+  },
   {
     id: "mr-electronics-automation",
     icon: <FaStore />,

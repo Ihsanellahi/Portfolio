@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 
 type Step = { title: string; desc: string };
 
@@ -9,6 +10,8 @@ type Props = {
   title: string;
   eyebrow?: string;
   intro: string;
+  heroImage?: string;
+  heroImageAlt?: string;
   problem: string;
   solution: string;
   steps: Step[];
@@ -22,6 +25,8 @@ export default function WorkCaseStudy({
   title,
   eyebrow = "ELECTRIC FUTURE · CASE STUDY",
   intro,
+  heroImage,
+  heroImageAlt,
   problem,
   solution,
   steps,
@@ -42,6 +47,24 @@ export default function WorkCaseStudy({
         <h1 className="text-5xl md:text-6xl font-bold leading-tight mt-3">{title}</h1>
         <p className="text-gray-400 mt-6 text-lg">{intro}</p>
       </motion.div>
+
+      {heroImage && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-12 rounded-2xl overflow-hidden border border-white/10 max-w-5xl"
+        >
+          <Image
+            src={heroImage}
+            alt={heroImageAlt || title}
+            width={1400}
+            height={700}
+            className="w-full h-auto"
+          />
+        </motion.div>
+      )}
 
       <div className="mt-16 grid md:grid-cols-2 gap-8">
         <div className="border border-white/10 rounded-2xl p-8 bg-white/5">

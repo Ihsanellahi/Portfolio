@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1400 700" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <radialGradient id="bgGlow" cx="20%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050506" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="700" rx="28" fill="#050506"/>
+  <rect x="0" y="0" width="1400" height="700" rx="28" fill="url(#bgGlow)"/>
+
+  <text x="90" y="34" font-size="13" font-weight="700" letter-spacing="2" fill="#60a5fa">TRITON &#8212; AI CONTENT AUTOMATION SYSTEM</text>
+  <text x="90" y="68" font-size="30" font-weight="700" fill="#ffffff">From raw sources to a published campaign</text>
+  <text x="90" y="96" font-size="15" fill="#9ca3af">One pipeline turns notes, PDFs, URLs and screenshots into a validated eblast, blog post and social slide deck.</text>
+
+  <!-- connector: row1 box3 -> row2 box1 -->
+  <path d="M1120,360 C1120,420 280,420 280,480" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- row1 arrows -->
+  <line x1="470" y1="265" x2="506" y2="265" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="890" y1="265" x2="926" y2="265" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- row2 arrows -->
+  <line x1="470" y1="575" x2="506" y2="575" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="890" y1="575" x2="926" y2="575" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== NODE TEMPLATE (repeated 6x) ===== -->
+
+  <!-- 1: Input Sources -->
+  <g>
+    <rect x="90" y="170" width="380" height="190" rx="18" fill="#111113" stroke="#3b82f622" stroke-width="1.5"/>
+    <rect x="90" y="170" width="380" height="6" rx="3" fill="#3b82f6"/>
+    <circle cx="126" cy="206" r="22" fill="#3b82f61a" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="126" y="212" font-size="17" font-weight="700" fill="#60a5fa" text-anchor="middle">1</text>
+    <text x="160" y="212" font-size="20" font-weight="700" fill="#ffffff">Input Sources</text>
+    <text x="120" y="252" font-size="14.5" fill="#cbd5e1">Manual notes, PDFs, URLs</text>
+    <text x="120" y="274" font-size="14.5" fill="#cbd5e1">and screenshots</text>
+  </g>
+
+  <!-- 2: Extraction Layer -->
+  <g>
+    <rect x="510" y="170" width="380" height="190" rx="18" fill="#111113" stroke="#6366f122" stroke-width="1.5"/>
+    <rect x="510" y="170" width="380" height="6" rx="3" fill="#6366f1"/>
+    <circle cx="546" cy="206" r="22" fill="#6366f11a" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="546" y="212" font-size="17" font-weight="700" fill="#818cf8" text-anchor="middle">2</text>
+    <text x="580" y="212" font-size="20" font-weight="700" fill="#ffffff">Extraction Layer</text>
+    <text x="540" y="252" font-size="14.5" fill="#cbd5e1">PyMuPDF + GPT-4o-mini Vision</text>
+    <text x="540" y="274" font-size="14.5" fill="#cbd5e1">and Jina Reader &#8594; Markdown</text>
+  </g>
+
+  <!-- 3: AI Generation -->
+  <g>
+    <rect x="930" y="170" width="380" height="190" rx="18" fill="#111113" stroke="#8b5cf622" stroke-width="1.5"/>
+    <rect x="930" y="170" width="380" height="6" rx="3" fill="#8b5cf6"/>
+    <circle cx="966" cy="206" r="22" fill="#8b5cf61a" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="966" y="212" font-size="17" font-weight="700" fill="#a78bfa" text-anchor="middle">3</text>
+    <text x="1000" y="212" font-size="20" font-weight="700" fill="#ffffff">AI Generation</text>
+    <text x="960" y="252" font-size="14.5" fill="#cbd5e1">OpenAI drafts Eblast, Blog</text>
+    <text x="960" y="274" font-size="14.5" fill="#cbd5e1">and Social as structured JSON</text>
+  </g>
+
+  <!-- 4: Validation Loop -->
+  <g>
+    <rect x="90" y="480" width="380" height="190" rx="18" fill="#111113" stroke="#a855f722" stroke-width="1.5"/>
+    <rect x="90" y="480" width="380" height="6" rx="3" fill="#a855f7"/>
+    <circle cx="126" cy="516" r="22" fill="#a855f71a" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="126" y="522" font-size="17" font-weight="700" fill="#c084fc" text-anchor="middle">4</text>
+    <text x="160" y="522" font-size="20" font-weight="700" fill="#ffffff">Validation Loop</text>
+    <text x="120" y="562" font-size="14.5" fill="#cbd5e1">Schema validator auto-retries</text>
+    <text x="120" y="584" font-size="14.5" fill="#cbd5e1">up to 4&#215; on KPI/chart/style rules</text>
+  </g>
+
+  <!-- 5: Render & Slides -->
+  <g>
+    <rect x="510" y="480" width="380" height="190" rx="18" fill="#111113" stroke="#d946ef22" stroke-width="1.5"/>
+    <rect x="510" y="480" width="380" height="6" rx="3" fill="#d946ef"/>
+    <circle cx="546" cy="516" r="22" fill="#d946ef1a" stroke="#d946ef" stroke-width="1.5"/>
+    <text x="546" y="522" font-size="17" font-weight="700" fill="#e879f9" text-anchor="middle">5</text>
+    <text x="580" y="522" font-size="20" font-weight="700" fill="#ffffff">Render &amp; Slides</text>
+    <text x="540" y="562" font-size="14.5" fill="#cbd5e1">Jinja2 HTML templates +</text>
+    <text x="540" y="584" font-size="14.5" fill="#cbd5e1">Playwright-rendered social PNGs</text>
+  </g>
+
+  <!-- 6: Publish -->
+  <g>
+    <rect x="930" y="480" width="380" height="190" rx="18" fill="#111113" stroke="#ec489922" stroke-width="1.5"/>
+    <rect x="930" y="480" width="380" height="6" rx="3" fill="#ec4899"/>
+    <circle cx="966" cy="516" r="22" fill="#ec48991a" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="966" y="522" font-size="17" font-weight="700" fill="#f472b6" text-anchor="middle">6</text>
+    <text x="1000" y="522" font-size="20" font-weight="700" fill="#ffffff">Publish</text>
+    <text x="960" y="562" font-size="14.5" fill="#cbd5e1">GoHighLevel blog draft &#8594; review</text>
+    <text x="960" y="584" font-size="14.5" fill="#cbd5e1">&#8594; live link fed back to eblast</text>
+  </g>
+</svg>
